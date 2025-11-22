@@ -1,0 +1,15 @@
+[build]
+# Optimize for performance
+rustflags = ["-C", "target-cpu=native"]
+
+[profile.release]
+# Maximum optimization
+opt-level = 3
+# Link-time optimization for smaller binary
+lto = true
+# Single codegen unit for better optimization
+codegen-units = 1
+# Strip debug symbols
+strip = true
+# Panic = abort for smaller binary
+panic = "abort"
